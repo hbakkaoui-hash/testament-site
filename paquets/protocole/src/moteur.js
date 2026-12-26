@@ -14,7 +14,7 @@
 import {
   creerCompte, armer, desarmer, signalS1, signalS2, attesterDeces, repondreEnquete,
   demarrerPause, renouvelerPause, changerCadence, constaterIndisponibilite, avancerProtocole, prochaineEcheance,
-  noterRemise, confirmerExecution,
+  noterRemise, confirmerExecution, definirCanaux,
 } from './compte.js';
 import { inviterContact, accepterInvitation, refuserInvitation, renoncerContact } from './contacts.js';
 import { consigner } from './journal.js';
@@ -33,7 +33,8 @@ import { consigner } from './journal.js';
  *   | { type: 'INVITER_CONTACT'|'ACCEPTER_CONTACT'|'REFUSER_CONTACT'|'RENONCER_CONTACT', at?: Instant, contactId: string }
  *   | { type: 'INDISPONIBILITE', at?: Instant, id: string, debut: Instant, fin: Instant, cause?: string }
  *   | { type: 'REMISE', at?: Instant, effet: { type: string, canal?: string, contactId?: string, prevueLe?: Instant }, resultat: 'REMIS'|'OUVERT'|'REBOND' }
- *   | { type: 'CONFIRMATION_EXECUTION', at?: Instant, par: string }} Entree
+ *   | { type: 'CONFIRMATION_EXECUTION', at?: Instant, par: string }
+ *   | { type: 'CANAUX', at?: Instant, canaux: string[] }} Entree
  * Les entrées ne portent que des faits et des identifiants : le nom et
  * l'adresse d'un contact vivent hors du moteur, jamais dans le journal.
  * @typedef {{ rattrapage?: { operateur: string, motif: string } }} Options
@@ -63,6 +64,7 @@ const APPLIQUER = {
   INDISPONIBILITE: (c, e) => constaterIndisponibilite(c, { id: e.id, debut: e.debut, fin: e.fin, cause: e.cause, at: e.at }),
   REMISE: (c, e) => noterRemise(c, { effet: e.effet, resultat: e.resultat, at: e.at }),
   CONFIRMATION_EXECUTION: (c, e) => confirmerExecution(c, { par: e.par, at: e.at }),
+  CANAUX: (c, e) => definirCanaux(c, { canaux: e.canaux, at: e.at }),
 };
 
 // Copie profonde ; la fonction de hachage éventuelle est partagée, pas copiée.

@@ -17,7 +17,8 @@
     "nMessages": {
       "one": "{n} message",
       "other": "{n} messages"
-    }
+    },
+    "langueInjoignable": "This language could not be loaded. Check your connection, then try again."
   },
   "nav": {
     "menu": "Menu",
@@ -592,7 +593,7 @@
   },
   "fichiers": {
     "message": "testament-message.txt",
-    "donnees": "my-testament-data.txt"
+    "donnees": "my-testament-data.zip"
   },
   "banc": {
     "titre": "Test bench",
@@ -824,6 +825,7 @@
     "une attestation par contact et par période de 12 mois (BR-C-14)": "one attestation per contact per 12-month period (BR-C-14)",
     "vidéo et audio prévus en V2 (BR-B-01)": "video and audio planned for V2 (BR-B-01)",
     "vérification par code à usage unique requise (BR-D-10)": "verification by one-time code required (BR-D-10)",
-    "échéance de pause dans le passé": "absence end date in the past"
+    "échéance de pause dans le passé": "absence end date in the past",
+    "canal inconnu (BR-A-03)": "unknown channel (BR-A-03)"
   }
 }

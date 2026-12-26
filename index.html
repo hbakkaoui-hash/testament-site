@@ -51,6 +51,13 @@
   <noscript><p>Testament : cette démonstration fonctionne dans le navigateur et demande JavaScript.
   Testament: this demonstration runs in the browser and requires JavaScript.
   هذا العرض التوضيحي يعمل داخل المتصفح ويتطلب تفعيل JavaScript.</p></noscript>
+  <!-- Montré seulement si le site n'a pas pu se charger ; le premier rendu le remplace. -->
+  <div id="panne" role="alert" hidden>
+    <p>Le site n’a pas pu se charger. Vérifiez votre connexion, puis réessayez.</p>
+    <p lang="en">The site could not load. Check your connection, then try again.</p>
+    <p lang="ar" dir="rtl">تعذّر تحميل الموقع. تحقّقوا من اتصالكم ثم أعيدوا المحاولة.</p>
+    <p><button onclick="location.reload()">↻ Réessayer · Retry · إعادة المحاولة</button></p>
+  </div>
 </main>
 
 <footer class="pied">
@@ -90,6 +97,6 @@
 
 <div class="notif" id="notif" role="status" aria-live="polite" hidden></div>
 
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js" onerror="document.getElementById('panne').hidden = false"></script>
 </body>
 </html>

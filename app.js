@@ -39,9 +39,10 @@ import {
 } from './paquets/protocole/src/donnees.js';
 import { ajouterJours, ajouterMois } from './paquets/protocole/src/horloge.js';
 import {
-  t, definirLangue, langueInitiale, brancherSelecteur, traduireErreur,
+  t, demarrerLangue, brancherSelecteur, traduireErreur,
   date as fmt, dateCourte as fmtCourt, relatif, nombre,
 } from './i18n.js';
+import { creerZip } from './zip.js';
 
 const CLE = 'testament.v1';
 let etat;
@@ -1138,12 +1139,7 @@ Object.assign(ACTIONS, {
 Object.assign(ACTIONS, {
   exporter: () => {
     const paquet = exporter(etat.compte, etat.messages, maintenant());
-    const separateur = String.fromCharCode(10) + '————— ';
-    const contenu = paquet.fichiers
-      .filter((f) => f.chemin.endsWith('.txt') || f.chemin.endsWith('.json'))
-      .map((f) => separateur + f.chemin + ' —————' + String.fromCharCode(10) + f.contenu)
-      .join(String.fromCharCode(10, 10));
-    const url = URL.createObjectURL(new Blob([contenu], { type: 'text/plain;charset=utf-8' }));
+    const url = URL.createObjectURL(new Blob([creerZip(paquet.fichiers, maintenant())], { type: 'application/zip' }));
     const a = document.createElement('a');
     a.href = url; a.download = t('fichiers.donnees'); a.click();
     URL.revokeObjectURL(url);
@@ -1298,15 +1294,23 @@ document.getElementById('nav').addEventListener('click', (evt) => {
 
 // ————————————————————————————————— démarrage
 
-await definirLangue(langueInitiale(), { memoriser: false });
-brancherSelecteur(() => { replierBanc(document.getElementById('banc').classList.contains('replie')); rendre(); });
-etat = charger();
-synchroniser();
-sauver();
-// Sur un petit écran, le banc d'essai commence replié : il ne doit pas masquer le contenu.
-replierBanc(window.matchMedia('(max-width: 640px)').matches);
-window.addEventListener('hashchange', () => {
-  if (location.hash && !location.hash.startsWith('#/')) return; // simple ancre, pas une route
-  rendre({ focus: true });
-});
-rendre();
+function demarrer() {
+  brancherSelecteur(
+    () => { replierBanc(document.getElementById('banc').classList.contains('replie')); rendre(); },
+    () => notifier(t('commun.langueInjoignable'), true));
+  etat = charger();
+  synchroniser();
+  sauver();
+  // Sur un petit écran, le banc d'essai commence replié : il ne doit pas masquer le contenu.
+  replierBanc(window.matchMedia('(max-width: 640px)').matches);
+  window.addEventListener('hashchange', () => {
+    if (location.hash && !location.hash.startsWith('#/')) return; // simple ancre, pas une route
+    rendre({ focus: true });
+  });
+  rendre();
+}
+
+// Sans aucun dictionnaire, il n'y a rien à afficher : on le dit, plutôt
+// que de laisser une page vide.
+if (await demarrerLangue()) demarrer();
+else document.getElementById('panne').hidden = false;

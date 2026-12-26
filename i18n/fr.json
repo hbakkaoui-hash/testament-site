@@ -17,7 +17,8 @@
     "nMessages": {
       "one": "{n} message",
       "other": "{n} messages"
-    }
+    },
+    "langueInjoignable": "Cette langue n’a pas pu être chargée. Vérifiez votre connexion, puis réessayez."
   },
   "nav": {
     "menu": "Menu",
@@ -592,7 +593,7 @@
   },
   "fichiers": {
     "message": "message-testament.txt",
-    "donnees": "mes-donnees-testament.txt"
+    "donnees": "mes-donnees-testament.zip"
   },
   "banc": {
     "titre": "Banc d’essai",

@@ -23,6 +23,7 @@ async function lireDictionnaire(l) {
     dictionnaires[l] = embarques[l];
   } else {
     const reponse = await fetch(new URL(`./i18n/${l}.json`, import.meta.url));
+    if (!reponse.ok) throw new Error(`dictionnaire ${l} : HTTP ${reponse.status}`);
     dictionnaires[l] = await reponse.json();
   }
   return dictionnaires[l];
@@ -165,13 +166,32 @@ export function traduireDocument(racine = document) {
   }
 }
 
+// Au démarrage : la langue voulue, sinon une autre qui se charge. Rend false
+// si aucune n'est joignable — à l'appelant de le dire au visiteur.
+export async function demarrerLangue() {
+  const voulue = langueInitiale();
+  for (const l of [voulue, ...LANGUES.filter((x) => x !== voulue)]) {
+    try {
+      await definirLangue(l, { memoriser: false });
+      return true;
+    } catch { /* langue injoignable : on essaie la suivante */ }
+  }
+  return false;
+}
+
 // Sélecteur FR | EN | عربي : relie les boutons [data-langue] à un rappel.
-export function brancherSelecteur(apres) {
+// Une langue injoignable laisse la langue courante en place.
+export function brancherSelecteur(apres, echec) {
   document.addEventListener('click', async (evt) => {
     const b = evt.target.closest('[data-langue]');
     if (!b) return;
     evt.preventDefault();
-    await definirLangue(b.dataset.langue);
+    try {
+      await definirLangue(b.dataset.langue);
+    } catch {
+      if (echec) echec();
+      return;
+    }
     if (apres) apres();
   });
 }

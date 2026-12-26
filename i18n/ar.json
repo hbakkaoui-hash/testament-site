@@ -21,7 +21,8 @@
       "few": "{n} رسائل",
       "many": "{n} رسالة",
       "other": "{n} رسالة"
-    }
+    },
+    "langueInjoignable": "تعذّر تحميل هذه اللغة. تحقّقوا من اتصالكم ثم أعيدوا المحاولة."
   },
   "nav": {
     "menu": "القائمة",
@@ -644,7 +645,7 @@
   },
   "fichiers": {
     "message": "testament-risala.txt",
-    "donnees": "testament-bayanati.txt"
+    "donnees": "testament-bayanati.zip"
   },
   "banc": {
     "titre": "منصّة التجربة",
@@ -876,6 +877,7 @@
     "une attestation par contact et par période de 12 mois (BR-C-14)": "شهادة واحدة لكلّ شخص في كلّ فترة من 12 شهرًا (BR-C-14)",
     "vidéo et audio prévus en V2 (BR-B-01)": "الفيديو والصوت مبرمجان للإصدار V2 (BR-B-01)",
     "vérification par code à usage unique requise (BR-D-10)": "يلزم التحقّق برمزٍ صالح لمرّة واحدة (BR-D-10)",
-    "échéance de pause dans le passé": "موعد نهاية الغياب في الماضي"
+    "échéance de pause dans le passé": "موعد نهاية الغياب في الماضي",
+    "canal inconnu (BR-A-03)": "قناة غير معروفة (BR-A-03)"
   }
 }

@@ -69,6 +69,7 @@ export function creerCompte({ id, at, cadenceMois = 6, hachage, preuveDeRemise =
     armement: null,        // { at, canauxVerifies, messagesScelles }
     derniereS1: null,
     decalageS1: 0,         // jours neutralisés par incident depuis la dernière S1 (BR-C-13)
+    canaux: null,          // canaux vérifiés du testateur ; null : non renseignés, tous sollicités
     indisponibilites: [],  // identifiants des incidents déjà pris en compte
     vivantSuccessifs: 0,   // réponses « il va bien » sans S1 entre elles
     cycle: null,           // { debut, decalage, s2Utilise, relances, enqueteOuverte }
@@ -88,6 +89,18 @@ export function creerCompte({ id, at, cadenceMois = 6, hachage, preuveDeRemise =
 
 function noterCompte(compte, at, type, donnees = {}) {
   consigner(compte.journal, { at, type, donnees }, compte._hachage);
+}
+
+const canauxDe = (compte) => [...(compte.canaux ?? CANAUX)];
+
+// Canaux vérifiés du testateur (BR-A-03) : seuls sollicités. Le moteur n'en
+// connaît que le nom, jamais l'adresse.
+export function definirCanaux(compte, { canaux, at }) {
+  if (!Array.isArray(canaux) || canaux.some((c) => !CANAUX.includes(c))) throw new Error('canal inconnu (BR-A-03)');
+  const retenus = CANAUX.filter((c) => canaux.includes(c));
+  if (compte.canaux && compte.canaux.join() === retenus.join()) return;
+  compte.canaux = retenus;
+  noterCompte(compte, at, 'CANAUX_DEFINIS', { canaux: retenus });
 }
 
 // Échéance comptée depuis le dernier signe de vie : `mois` calendaires, plus
@@ -431,7 +444,7 @@ function etape(compte, at) {
     const prochaine = ajouterJours(v.debut, (v.relancesEmises + 1) * VERIF_RENFORCEE_PAS_JOURS);
     if (v.relancesEmises < 5 && at >= prochaine && prochaine < v.fin) {
       v.relancesEmises += 1;
-      noterCompte(compte, at, 'RELANCE_RENFORCEE', { numero: v.relancesEmises, prevueLe: prochaine, canaux: CANAUX });
+      noterCompte(compte, at, 'RELANCE_RENFORCEE', { numero: v.relancesEmises, prevueLe: prochaine, canaux: canauxDe(compte) });
       return true;
     }
     if (at >= v.fin) {
@@ -468,7 +481,7 @@ function etape(compte, at) {
       const prevue = ajouterJours(c.debut, OFFSETS_SOLLICITATIONS[c.relances] + c.decalage);
       if (at >= prevue) {
         c.relances += 1;
-        noterCompte(compte, at, 'SOLLICITATION_ENVOYEE', { niveau: c.relances, prevueLe: prevue, canaux: CANAUX });
+        noterCompte(compte, at, 'SOLLICITATION_ENVOYEE', { niveau: c.relances, prevueLe: prevue, canaux: canauxDe(compte) });
         return true;
       }
     }
@@ -558,7 +571,7 @@ function etape(compte, at) {
     const prochaineNotif = ajouterJours(p.at, (p.notifsEmises + 1) * 7);
     if (prochaineNotif < p.graceFinAt && at >= prochaineNotif) {
       p.notifsEmises += 1;
-      noterCompte(compte, at, 'RELANCE_GRACE', { numero: p.notifsEmises, prevueLe: prochaineNotif, canaux: CANAUX });
+      noterCompte(compte, at, 'RELANCE_GRACE', { numero: p.notifsEmises, prevueLe: prochaineNotif, canaux: canauxDe(compte) });
       return true;
     }
     if (at >= p.graceFinAt && !p.executionDemandee) {

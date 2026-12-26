@@ -250,6 +250,8 @@ export function annulerSuppressionCompte(compte, { at }) {
   noterDonnees(compte, at, 'SUPPRESSION_ANNULEE', {});
 }
 
+const texteHtml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 // BR-E-07 : export complet, dans un format ouvert et lisible sans le service.
 // Le noyau produit la structure ; l'enrobage en archive ZIP appartient à
 // l'infrastructure.
@@ -265,8 +267,8 @@ export function exporter(compte, messages, at) {
     });
     fichiers.push({
       chemin: `messages/${msg.id}.html`,
-      contenu: `<!doctype html><meta charset="utf-8"><title>${msg.titre}</title>`
-        + `<pre style="font:16px/1.7 Georgia,serif;white-space:pre-wrap">${corps}</pre>`,
+      contenu: `<!doctype html><meta charset="utf-8"><title>${texteHtml(msg.titre)}</title>`
+        + `<pre dir="auto" style="font:16px/1.7 Georgia,serif;white-space:pre-wrap">${texteHtml(corps)}</pre>`,
     });
   }
   const index = {
