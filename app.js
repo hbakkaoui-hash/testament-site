@@ -39,10 +39,11 @@ import {
 } from './paquets/protocole/src/donnees.js';
 import { ajouterJours, ajouterMois } from './paquets/protocole/src/horloge.js';
 import {
-  t, demarrerLangue, brancherSelecteur, traduireErreur,
+  t, demarrerLangue, brancherSelecteur, traduireErreur, langueCourante,
   date as fmt, dateCourte as fmtCourt, relatif, nombre,
 } from './i18n.js';
 import { creerZip } from './zip.js';
+import { chargerLettres, lettresChargees, champsDe, paragraphes, composer, blancsRestants } from './lettres.js';
 
 const CLE = 'testament.v1';
 let etat;
@@ -168,7 +169,8 @@ function rendreNav() {
   document.getElementById('nav').innerHTML = ROUTES
     .filter(([r]) => r !== '#/plis' || plis > 0)
     .map(([r, cle]) => {
-      const actif = h === r || (r !== '#/' && h.startsWith(r + '/'));
+      const actif = h === r || (r !== '#/' && h.startsWith(r + '/'))
+        || (r === '#/messages' && h.startsWith('#/modeles')); // les lettres types mènent aux messages
       const pastille = r === '#/plis' && plis ? `<span class="pastille">${nombre(plis)}</span>` : '';
       return `<a href="${r}"${actif ? ' class="actif" aria-current="page"' : ''}>${t(cle)}${pastille}</a>`;
     }).join('') + `<a href="${LIEN_SIMULATEUR}" class="externe">${t('nav.simulateur')}</a>`;
@@ -186,6 +188,7 @@ function rendre({ focus = false } = {}) {
     '#/accueil': vueAccueil,
     '#/': vueTableau,
     '#/messages': () => (param ? vueEditeur(param) : vueMessages()),
+    '#/modeles': () => vueModeles(param),
     '#/contacts': vueContacts,
     '#/plis': () => (param ? vueSas(param) : vuePlis()),
     '#/public': vuePublic,
@@ -212,7 +215,7 @@ function rendre({ focus = false } = {}) {
 
 function vueAccueil() {
   const rubriques = [
-    ['#/', 'tableau'], ['#/messages', 'messages'], ['#/contacts', 'contacts'],
+    ['#/', 'tableau'], ['#/messages', 'messages'], ['#/modeles', 'modeles'], ['#/contacts', 'contacts'],
     ['#/public', 'public'], ['#/donnees', 'donnees'], ['#/journal', 'journal'],
   ];
   const etapes = ['1', '2', '3', '4', '5', '6'];
@@ -440,9 +443,89 @@ function vueMessages() {
   <p class="sous">${t('messages.sous')}</p>
   <div class="actions" style="margin-bottom:1rem">
     <button class="principal" data-action="nouveau-message">${t('messages.ecrire')}</button>
+    <a class="bouton" href="#/modeles">${t('modeles.ouvrir')}</a>
   </div>
   <div class="liste">${items || `<p class="vide">${t('messages.aucun')}</p>`}</div>`;
 }
+
+// ————————————————————————————————— vue : lettres types
+
+const saisies = {}; // ce que l'on tape survit au changement d'écran, pas au rechargement
+
+function lettreEnCours(id) {
+  const recueil = lettresChargees(langueCourante());
+  const lettre = recueil && recueil.lettres.find((x) => x.id === id);
+  return lettre ? { lettre, champs: recueil.champs, valeurs: (saisies[id] ??= {}) } : null;
+}
+
+function apercuLettre({ lettre, champs, valeurs }) {
+  return paragraphes(lettre, valeurs, champs).map((p) => {
+    const html = p.morceaux.map((m) => (m.blanc ? `<mark>${echap(m.texte)}</mark>` : m.rempli ? bdi(m.texte) : echap(m.texte))).join('');
+    return p.omis
+      ? `<div class="omis"><small>${t('modeles.omis')}</small><p dir="auto">${html}</p></div>`
+      : `<p dir="auto">${html}</p>`;
+  }).join('');
+}
+
+function vueModeles(id) {
+  const langue = langueCourante();
+  const recueil = lettresChargees(langue);
+  if (!recueil) {
+    chargerLettres(langue).then(() => { if (route().chemin === '#/modeles') rendre(); }, () => {
+      if (route().chemin === '#/modeles') document.getElementById('vue').innerHTML = `<h1>${t('modeles.titre')}</h1>
+        <p class="sous" role="alert">${t('modeles.echec')}</p>`;
+    });
+    return `<h1>${t('modeles.titre')}</h1><p class="sous">${t('modeles.chargement')}</p>`;
+  }
+  const droit = `<div class="alerte"><b>${t('modeles.droitTitre')}</b><p>${t('modeles.droit')}</p></div>`;
+  const encours = id && lettreEnCours(id);
+  if (!encours) {
+    const groupe = (g) => `<section aria-labelledby="groupe-${g}"><h2 id="groupe-${g}">${t('modeles.' + g)}</h2>
+      ${g === 'musulman' ? `<p class="sous">${t('modeles.religion')}</p>` : ''}
+      <div class="rubriques">${recueil.lettres.filter((x) => x.groupe === g).map((x) => `<a class="rubrique" href="#/modeles/${x.id}">
+        <b>${echap(x.titre)}</b><span>${echap(x.resume)}</span></a>`).join('')}</div></section>`;
+    return `<h1>${t('modeles.titre')}</h1>
+    <p class="sous">${t('modeles.sous')}</p>
+    ${groupe('general')}${groupe('musulman')}
+    ${droit}
+    <h2>${t('modeles.sources')}</h2>
+    <ul>
+      <li><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F770" target="_blank" rel="noopener">${t('modeles.sourceDroit')}</a></li>
+      <li><a href="https://islamqa.info/fr/answers/69827" target="_blank" rel="noopener">${t('modeles.sourceWasiya')}</a></li>
+    </ul>`;
+  }
+  const { lettre, champs, valeurs } = encours;
+  return `<p><a href="#/modeles">${t('modeles.retour')}</a></p>
+  <h1>${echap(lettre.titre)}</h1>
+  <p class="sous">${echap(lettre.resume)}</p>
+  ${lettre.urgent ? `<div class="alerte rouge"><b>${t('modeles.urgentTitre')}</b><p>${t('modeles.urgent')}</p></div>` : ''}
+  <div class="modele">
+    <div class="carte">
+      <h2 class="carte-titre">${t('modeles.remplir')}</h2>
+      <p class="item-meta">${t('modeles.aide')}</p>
+      ${champsDe(lettre).map(({ nom, facultatif }) => `<label><span class="l">${echap(champs[nom][0])}${facultatif ? ` · ${t('modeles.facultatif')}` : ''}</span>
+        <input type="text" dir="auto" autocomplete="off" data-champ="${nom}" data-lettre="${lettre.id}" value="${echap(valeurs[nom])}">
+        <span class="aide">${t('modeles.exemple', { texte: echap(champs[nom][1]) })}</span></label>`).join('')}
+    </div>
+    <div>
+      <div class="carte"><h2 class="carte-titre">${t('modeles.apercu')}</h2>
+        <div class="apercu" id="apercu-lettre">${apercuLettre(encours)}</div></div>
+      <div class="actions">
+        <button class="${lettre.urgent ? '' : 'principal'}" data-action="creer-depuis-modele" data-id="${lettre.id}">${t('modeles.creer')}</button>
+        <button class="${lettre.urgent ? 'principal' : ''}" data-action="imprimer-modele">${t('modeles.imprimer')}</button>
+        <button data-action="copier-modele" data-id="${lettre.id}">${t('modeles.copier')}</button>
+      </div>
+    </div>
+  </div>
+  ${droit}`;
+}
+
+document.addEventListener('input', (evt) => {
+  const { champ, lettre } = evt.target.dataset;
+  if (!champ) return;
+  (saisies[lettre] ??= {})[champ] = evt.target.value;
+  document.getElementById('apercu-lettre').innerHTML = apercuLettre(lettreEnCours(lettre));
+});
 
 const optionsSelect = (valeurs, choisie, cle) => valeurs
   .map((v) => `<option value="${v}"${v === choisie ? ' selected' : ''}>${t(cle + '.' + v)}</option>`).join('');
@@ -980,11 +1063,39 @@ const ACTIONS = {
     sauver();
     location.hash = '#/messages/' + id;
   },
+  'creer-depuis-modele': (idLettre) => {
+    const { lettre, champs, valeurs } = lettreEnCours(idLettre);
+    const { sujet, note, texte } = composer(lettre, valeurs, champs);
+    const id = 'm' + (etat.messages.length + 1) + '-' + Math.random().toString(36).slice(2, 6);
+    agir(() => {
+      const m = creerMessage({ id, auteurId: etat.compte.id, titre: sujet, at: maintenant() });
+      definirTexte(m, texte);
+      definirNote(m, note);
+      etat.messages.push(m);
+      location.hash = '#/messages/' + id;
+    }, t('modeles.cree'));
+  },
+  'imprimer-modele': () => window.print(),
+  'copier-modele': async (idLettre) => {
+    const { lettre, champs, valeurs } = lettreEnCours(idLettre);
+    try {
+      await navigator.clipboard.writeText(composer(lettre, valeurs, champs).texte);
+      notifier(t('modeles.copie'));
+    } catch {
+      notifier(t('modeles.copieEchec'), true);
+    }
+  },
   enregistrer: (id) => agir(() => enregistrerBrouillon(id), t('notifs.brouillon')),
-  sceller: (id) => agir(() => {
-    enregistrerBrouillon(id);
-    return sceller(message(id), maintenant());
-  }, (v) => t('notifs.scelle', { n: v.numero, date: fmt(v.executableAt) })),
+  sceller: (id) => {
+    // Une lettre type à moitié remplie ne doit pas partir par mégarde.
+    const recueil = lettresChargees(langueCourante());
+    const blancs = recueil ? blancsRestants(document.getElementById('ed-texte').value, recueil.champs) : [];
+    if (blancs.length && !confirmer('modeles.blancs', { liste: blancs.join(t('commun.virgule')) })) return;
+    agir(() => {
+      enregistrerBrouillon(id);
+      return sceller(message(id), maintenant());
+    }, (v) => t('notifs.scelle', { n: v.numero, date: fmt(v.executableAt) }));
+  },
   'supprimer-message': (id) => {
     if (!confirmer('invites.supprimerMessage')) return;
     etat.messages = etat.messages.filter((m) => m.id !== id);

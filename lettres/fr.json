@@ -1,0 +1,104 @@
+{
+  "champs": {
+    "prenom": ["Prénom de la personne", "Nour", "prénom"],
+    "signature": ["Votre signature", "Camille", "votre nom"],
+    "souvenir": ["Un souvenir précis", "notre premier été au bord de la mer", "un souvenir"],
+    "qualite": ["Ce que vous admirez chez cette personne", "ta patience, même les mauvais jours", "une qualité"],
+    "merci": ["Ce dont vous la remerciez", "m’avoir soutenu quand j’ai tout perdu", "ce dont vous remerciez"],
+    "valeur": ["Ce qui a compté le plus pour vous", "tenir parole et garder sa porte ouverte", "une valeur"],
+    "conseil": ["Un conseil que vous laissez", "choisir ses amis avec soin", "un conseil"],
+    "regret": ["Ce que vous regrettez", "mes silences et mes absences", "ce que vous regrettez"],
+    "papiers": ["Où sont vos papiers importants", "le tiroir du bureau, dans la pochette bleue", "l’endroit des papiers"],
+    "aide": ["La personne à appeler en premier, et comment la joindre", "ma sœur Salma, son numéro est dans le carnet", "une personne à appeler"],
+    "habitudes": ["Les petites choses à savoir (animal, plantes, abonnements…)", "le chat mange deux fois par jour", "les petites choses à savoir"],
+    "dettes": ["Ce que vous devez : à qui, combien", "à mon voisin Karim, 300 euros", "vos dettes"],
+    "creances": ["Ce que l’on vous doit, et ce que vous en décidez", "mon cousin me doit 200 euros, je les lui laisse", "ce que l’on vous doit"],
+    "depots": ["Ce qui appartient à d’autres et se trouve chez vous", "les outils de Hassan, dans le garage", "les dépôts à rendre"],
+    "adoration": ["Jeûnes à rattraper, zakat non versée, hajj non accompli", "douze jours de ramadan à compenser", "ce qui reste à accomplir"],
+    "inhumation": ["Le lieu où vous souhaitez reposer", "le carré musulman de ma ville", "un lieu"],
+    "charge": ["La personne de confiance chargée de veiller à tout cela", "ma fille aînée, Maryam", "une personne de confiance"],
+    "aumone": ["Une aumône que vous aimeriez voir faire en votre nom", "participer au creusement d’un puits", "une aumône"]
+  },
+  "lettres": [
+    {
+      "id": "conjoint", "groupe": "general", "urgent": false,
+      "titre": "À la personne qui a partagé ma vie",
+      "resume": "Dire l’amour, remercier, et laisser l’autre libre de continuer à vivre.",
+      "sujet": "Pour {prenom}",
+      "note": "Une lettre d’amour, écrite à tête reposée.",
+      "texte": "{prenom},\n\nSi tu lis ces lignes, c’est que je ne peux plus te les dire. J’ai voulu les écrire pendant que tout allait bien, pour que tu saches qu’elles ne doivent rien à la peur.\n\nDe toutes nos années, je garde surtout ceci : {souvenir}. J’y ai souvent repensé, en silence, les jours difficiles.\n\n?J’ai toujours admiré {qualite}. Je ne te l’ai pas assez dit.\n\n?Merci de {merci}.\n\nJe te demande pardon pour les fois où je t’ai fait de la peine, celles que je connais et celles que tu m’as cachées.\n\nNe fais pas de ta tristesse un devoir. Ris quand l’envie de rire reviendra. Aime encore, si la vie te le propose. Rien de tout cela ne m’enlèvera la place que j’ai eue auprès de toi.\n\nAvec tout mon amour,\n{signature}"
+    },
+    {
+      "id": "enfants", "groupe": "general", "urgent": false,
+      "titre": "À mon enfant",
+      "resume": "Transmettre ce qui compte, sans peser sur ses choix.",
+      "sujet": "Pour {prenom}",
+      "note": "Ce que je voulais que tu saches, quel que soit ton âge aujourd’hui.",
+      "texte": "{prenom},\n\nJe ne sais pas quel âge tu auras en lisant cette lettre. J’ai essayé de l’écrire pour tous les âges à la fois.\n\nD’abord l’essentiel : je t’aime, et cela n’a jamais dépendu de tes réussites.\n\n?Je pense souvent à {souvenir}. Ce jour-là, j’ai su la chance que j’avais.\n\n?Ce que j’ai toujours aimé chez toi, c’est {qualite}.\n\n?Si je devais te laisser une seule chose, ce serait celle-ci : {valeur}.\n\n?Et un conseil, que tu es libre de ne pas suivre : {conseil}.\n\nTu feras des erreurs. J’en ai fait beaucoup, et certaines t’ont touché. Pardonne-les-moi quand tu le pourras.\n\nTu n’as pas à vivre la vie que j’aurais voulue. Vis la tienne, et prends soin de ceux qui restent.\n\nTu es ma fierté.\n\n{signature}"
+    },
+    {
+      "id": "parents", "groupe": "general", "urgent": false,
+      "titre": "À ma mère, à mon père",
+      "resume": "Remercier ceux qui nous ont élevés.",
+      "sujet": "Pour {prenom}",
+      "note": "Merci, tout simplement.",
+      "texte": "{prenom},\n\nL’ordre des choses aurait voulu que tu ne lises jamais cette lettre. Je voudrais tant t’épargner la peine qu’elle te fait.\n\nJe veux que tu gardes ceci : tu as bien fait. Ce que j’ai eu de solide, je te le dois.\n\n?Je te remercie surtout de {merci}.\n\n?Parmi tous mes souvenirs d’enfance, je choisis celui-ci : {souvenir}.\n\nSi des mots durs ont été dits entre nous, ne les garde pas. Moi, je ne les ai pas gardés.\n\nRepose-toi sur ceux qui t’entourent. Accepte leur aide, comme tu m’as appris à accepter la tienne.\n\nTon enfant,\n{signature}"
+    },
+    {
+      "id": "pardon", "groupe": "general", "urgent": false,
+      "titre": "Demander pardon",
+      "resume": "Reconnaître un tort, sans se justifier ni rien exiger en retour.",
+      "sujet": "Ce que je dois à {prenom}",
+      "note": "Cette lettre contient des excuses. Rien ne t’oblige à y répondre.",
+      "texte": "{prenom},\n\nJ’aurais dû te dire cela en face. Je n’en ai pas eu le courage à temps, et je le regrette.\n\nVoici ce que je me reproche envers toi : {regret}.\n\nJe ne cherche pas d’excuse. Tu as eu raison d’en souffrir, et ce n’était pas à toi de faire le premier pas.\n\nJe te demande pardon. Rien ne t’oblige à me l’accorder, et ne t’en veux pas si tu n’y arrives pas.\n\n?Je veux aussi que tu saches que je n’ai jamais oublié {souvenir}.\n\nJe te souhaite la paix.\n\n{signature}"
+    },
+    {
+      "id": "ami", "groupe": "general", "urgent": false,
+      "titre": "À un ami, à une amie",
+      "resume": "Dire merci à quelqu’un qui a compté.",
+      "sujet": "Pour {prenom}",
+      "note": "Un merci que je te devais.",
+      "texte": "{prenom},\n\nOn dit rarement à ses amis ce qu’ils ont changé dans notre vie. Je répare cet oubli.\n\n?Merci de {merci}. Tu ne sais peut-être pas à quel point cela a compté.\n\n?Je repense à {souvenir}, et je souris encore.\n\nSi tu en as l’occasion, prends des nouvelles de ma famille de temps en temps. Raconte-leur les histoires que personne d’autre ne connaît, même les moins glorieuses.\n\nEt la prochaine fois que tu hésiteras à appeler quelqu’un que tu aimes, appelle.\n\nAvec toute mon amitié,\n{signature}"
+    },
+    {
+      "id": "pratique", "groupe": "general", "urgent": true,
+      "titre": "Ce qu’il faut savoir à la maison",
+      "resume": "Les repères pratiques qui aideront vos proches. N’y écrivez aucun mot de passe ni code bancaire.",
+      "sujet": "Repères pratiques pour {prenom}",
+      "note": "Quelques repères pratiques pour t’aider.",
+      "texte": "{prenom},\n\nJe voudrais t’éviter de chercher. Voici ce qui peut t’être utile.\n\nMes papiers importants se trouvent ici : {papiers}.\n\nLa première personne à appeler : {aide}.\n\n?Les petites choses du quotidien : {habitudes}.\n\n?Ce que je dois encore : {dettes}.\n\nNe fais pas tout en même temps, et ne fais pas tout sans aide. Ce qui n’est pas urgent peut attendre.\n\nMerci de t’en occuper.\n\n{signature}"
+    },
+    {
+      "id": "wasiya", "groupe": "musulman", "urgent": true,
+      "titre": "Mes recommandations à ma famille (wasiya)",
+      "resume": "Attestation de foi, conseils aux proches, droits d’autrui, obsèques et demande de pardon.",
+      "sujet": "Mes recommandations à ma famille",
+      "note": "Mes recommandations, et ma demande de pardon.",
+      "texte": "بسم الله الرحمن الرحيم\n\nÀ ma famille, à ceux que j’aime,\n\nMoi, {signature}, j’atteste qu’il n’y a de divinité qu’Allah, Seul et sans associé, et que Muhammad est Son serviteur et Son messager. J’atteste que la mort est vraie, que la résurrection est vraie et que la rencontre avec Allah est vraie.\n\nJe vous recommande d’abord la crainte d’Allah, dans ce que l’on voit de vous comme dans ce que l’on ne voit pas. Gardez la prière. C’est la recommandation qu’Ibrahim et Ya‘qub firent à leurs enfants : rester fidèles à leur foi jusqu’au dernier jour (Coran 2:132).\n\nRestez unis. Ne laissez ni l’argent ni l’héritage vous séparer. Si vous êtes en froid, que le premier qui lira ces lignes fasse le premier pas.\n\n?Ce que je dois, et que je vous demande de régler avant tout partage : {dettes}.\n\n?Ce qui m’a été confié et qui doit être rendu : {depots}.\n\n?Ce que l’on me doit : {creances}.\n\n?Ce qui me reste à accomplir envers Allah, et pour quoi je vous demande d’interroger une personne de science : {adoration}.\n\nPour mes obsèques, je souhaite que l’on me lave, que l’on m’enveloppe et que l’on m’enterre simplement, selon la Sunna, sans retard et sans dépense excessive. Pleurez si les larmes viennent, mais sans cris ni lamentations.\n\n?Je souhaite reposer ici, si cela vous est facile : {inhumation}.\n\n?Je charge cette personne de veiller à tout cela : {charge}.\n\n?Si vous le pouvez, faites en mon nom cette aumône : {aumone}.\n\nÀ chacun de vous, et à toute personne que j’ai blessée par un mot, un geste ou un oubli, je demande pardon. De mon côté, je pardonne à tous, pour Allah.\n\nNe m’oubliez pas dans vos invocations : une prière sincère vaut mieux qu’un long éloge.\n\nإنا لله وإنا إليه راجعون\nNous appartenons à Allah, et c’est à Lui que nous retournons (Coran 2:156).\n\n{signature}"
+    },
+    {
+      "id": "dettes", "groupe": "musulman", "urgent": true,
+      "titre": "Mes dettes et les dépôts à rendre (amana)",
+      "resume": "Une liste claire de ce qui appartient à autrui. C’est la part de la wasiya que les savants jugent obligatoire.",
+      "sujet": "Mes dettes et les dépôts à rendre",
+      "note": "La liste de ce que je dois et de ce qu’il faut rendre.",
+      "texte": "بسم الله الرحمن الرحيم\n\n{prenom}, as-salamu ‘alaykum,\n\nLes droits des gens restent à la charge de celui qui part. Je te demande de m’aider à m’en libérer.\n\nVoici ce que je dois : {dettes}.\n\n?Voici ce qui m’a été confié et qu’il faut rendre à son propriétaire : {depots}.\n\n?Voici ce que l’on me doit : {creances}.\n\n?Les preuves et les papiers se trouvent ici : {papiers}.\n\nSi quelqu’un réclame un droit que j’ai oublié de noter, reçois-le avec respect et examine sa demande avec justice.\n\nRègle ces droits avant de partager quoi que ce soit. Si cela te paraît lourd, fais-toi aider.\n\nQu’Allah te récompense, t’allège ce que tu portes, et nous réunisse dans Sa miséricorde.\n\n{signature}"
+    },
+    {
+      "id": "musamaha", "groupe": "musulman", "urgent": false,
+      "titre": "Demander pardon et pardonner (musamaha)",
+      "resume": "Se libérer l’un l’autre de ses torts avant la rencontre avec Allah.",
+      "sujet": "Demande de pardon à {prenom}",
+      "note": "Une demande de pardon, pour l’amour d’Allah.",
+      "texte": "بسم الله الرحمن الرحيم\n\n{prenom}, as-salamu ‘alaykum wa rahmatullah,\n\nJe ne veux pas rencontrer Allah en portant un tort envers toi.\n\n?Voici ce que je me reproche : {regret}.\n\nPour cela, et pour tout ce que j’ai pu dire de toi en ton absence, pour toute parole blessante et tout droit que j’aurais négligé, je te demande pardon.\n\nSi je te dois quelque chose, adresse-toi à ma famille sans gêne : c’est ton droit.\n\nPour ma part, je te pardonne tout, pour Allah, sans rien attendre en retour.\n\n?Je garde de toi ce beau souvenir : {souvenir}.\n\nFais une invocation pour moi. Qu’Allah efface nos fautes, adoucisse nos cœurs et nous réunisse dans Son Paradis.\n\n{signature}"
+    },
+    {
+      "id": "enfantsMusulman", "groupe": "musulman", "urgent": false,
+      "titre": "À mes enfants, en héritage de foi",
+      "resume": "Une transmission de foi et de tendresse, dans l’esprit des conseils de Luqman à son fils.",
+      "sujet": "À mes enfants",
+      "note": "Mes conseils et mes invocations pour vous.",
+      "texte": "بسم الله الرحمن الرحيم\n\nMes enfants,\n\nVous êtes un dépôt qu’Allah m’a confié, et l’une des plus belles choses de ma vie.\n\nComme Luqman conseillait son fils (Coran 31:13-19), je vous laisse ces quelques mots. N’associez rien à Allah. Accomplissez la prière. Soyez patients dans l’épreuve. Marchez sur terre avec modestie, et parlez aux gens avec douceur.\n\n?J’ai essayé de vivre selon ceci : {valeur}. Je n’y suis pas toujours arrivé.\n\n?Je vous laisse aussi ce conseil : {conseil}.\n\n?Je garde précieusement ce souvenir de vous : {souvenir}.\n\nPrenez soin les uns des autres, et du parent qui reste. Ne laissez pas un de vos frères ou sœurs seul dans la difficulté.\n\nPardonnez-moi mes colères et mes manques. Je ne vous en veux de rien.\n\nParmi ce qui suit une personne après sa mort, il y a l’enfant pieux qui invoque pour elle. Soyez cela pour moi.\n\nربنا اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب\nSeigneur, pardonne-moi, ainsi qu’à mes parents et aux croyants, le jour où se dressera le compte (Coran 14:41).\n\n{signature}"
+    }
+  ]
+}

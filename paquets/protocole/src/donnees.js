@@ -268,7 +268,7 @@ export function exporter(compte, messages, at) {
     fichiers.push({
       chemin: `messages/${msg.id}.html`,
       contenu: `<!doctype html><meta charset="utf-8"><title>${texteHtml(msg.titre)}</title>`
-        + `<pre dir="auto" style="font:16px/1.7 Georgia,serif;white-space:pre-wrap">${texteHtml(corps)}</pre>`,
+        + `<pre dir="auto" style="font:16px/1.7 Georgia,serif;white-space:pre-wrap;unicode-bidi:plaintext">${texteHtml(corps)}</pre>`,
     });
   }
   const index = {

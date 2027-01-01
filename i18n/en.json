@@ -33,7 +33,8 @@
     "donnees": "My data",
     "journal": "Log",
     "simulateur": "Protocol simulator",
-    "etatCompte": "Account status: {etat}"
+    "etatCompte": "Account status: {etat}",
+    "modeles": "Sample letters"
   },
   "etats": {
     "NOUVEAU": "account not armed",
@@ -93,7 +94,8 @@
       "public": "Schedule an open letter, even during your lifetime, always reviewed by a human.",
       "donnees": "What the service keeps, what it destroys, and when. Export or delete.",
       "journal": "Every decision, time-stamped and chained: the verifiable memory of the protocol.",
-      "simulateur": "The state machine alone, its deadlines and its log, on a sample account."
+      "simulateur": "The state machine alone, its deadlines and its log, on a sample account.",
+      "modeles": "Ten fill-in letters, four of them in the Muslim tradition, so you need not face a blank page."
     },
     "guideTitre": "Site guide",
     "guideIntro": "Six steps to understand the service in a few minutes.",
@@ -702,6 +704,38 @@
     "m2Titre": "To Sami",
     "m2Texte": "Sami, there is something you need to know about our family.",
     "m2Note": "This message contains a family revelation."
+  },
+  "modeles": {
+    "titre": "Sample letters",
+    "sous": "Texts ready to make your own, for inspiration or simply to fill in the blanks. Nothing is sent: everything stays in your browser.",
+    "ouvrir": "Start from a sample letter",
+    "general": "For everyone",
+    "musulman": "In the Muslim tradition",
+    "choisir": "Use this letter",
+    "retour": "All sample letters",
+    "remplir": "Fill in the blanks",
+    "aide": "Optional fields left empty disappear from the letter. You can rewrite everything afterwards.",
+    "facultatif": "optional",
+    "exemple": "Example: {texte}",
+    "apercu": "Preview of your letter",
+    "omis": "This optional passage will not appear:",
+    "creer": "Make it my message",
+    "copier": "Copy the text",
+    "imprimer": "Print",
+    "urgentTitre": "Print it and hand it now to someone you trust.",
+    "urgent": "This service delivers its messages several months after a passing, at the earliest. Funeral wishes, debts or practical pointers would arrive too late if entrusted to it alone.",
+    "droitTitre": "A letter, not a will.",
+    "droit": "These texts dispose of no property (BR-J-02). In France, a will written without a notary must be entirely handwritten, dated and signed: a typed or printed text is not one. Rules differ in other countries.",
+    "religion": "These letters follow the spirit of the wasiya: bearing witness to one’s faith, advising one’s family, returning what belongs to others, asking forgiveness. No wording is prescribed. For a bequest, limited to one third and not to heirs, or for a particular case, consult a person of knowledge and a notary or solicitor.",
+    "sources": "Further reading",
+    "sourceDroit": "Making a will in France (service-public.gouv.fr, in French)",
+    "sourceWasiya": "The wording of a will in Islam (islamqa.info, in French)",
+    "echec": "The sample letters could not be loaded. Check your connection, then try again.",
+    "chargement": "Loading…",
+    "cree": "Letter added to your messages. Read it again, add a recipient, then seal it.",
+    "copie": "Text copied.",
+    "copieEchec": "The browser refused the copy. Select the text in the preview.",
+    "blancs": "Some blanks are still to be filled in: {liste}. Seal anyway?"
   },
   "moteur": {
     "20 images par message maximum (BR-B-06)": "20 images per message at most (BR-B-06)",

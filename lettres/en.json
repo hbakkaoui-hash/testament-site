@@ -1,0 +1,104 @@
+{
+  "champs": {
+    "prenom": ["The person’s first name", "Nour", "first name"],
+    "signature": ["Your signature", "Camille", "your name"],
+    "souvenir": ["A precise memory", "our first summer by the sea", "a memory"],
+    "qualite": ["What you admire in this person", "your patience, even on bad days", "a quality"],
+    "merci": ["What you thank them for", "standing by me when I had lost everything", "what you are thankful for"],
+    "valeur": ["What mattered most to you", "keeping one’s word and an open door", "a value"],
+    "conseil": ["A piece of advice you leave", "choose your friends with care", "a piece of advice"],
+    "regret": ["What you regret", "my silences and my absences", "what you regret"],
+    "papiers": ["Where your important papers are", "the desk drawer, in the blue folder", "where the papers are"],
+    "aide": ["The first person to call, and how to reach them", "my sister Salma, her number is in the address book", "a person to call"],
+    "habitudes": ["Small things worth knowing (pet, plants, subscriptions…)", "the cat eats twice a day", "the small things to know"],
+    "dettes": ["What you owe: to whom, how much", "300 euros to my neighbour Karim", "your debts"],
+    "creances": ["What is owed to you, and what you decide about it", "my cousin owes me 200 euros, I let him keep them", "what is owed to you"],
+    "depots": ["What belongs to others and is in your keeping", "Hassan’s tools, in the garage", "the items to return"],
+    "adoration": ["Fasts to make up, unpaid zakat, hajj not performed", "twelve days of Ramadan to make up", "what remains to be fulfilled"],
+    "inhumation": ["Where you wish to be buried", "the Muslim section in my town", "a place"],
+    "charge": ["The trusted person in charge of all this", "my eldest daughter, Maryam", "a trusted person"],
+    "aumone": ["A charity you would like given in your name", "helping to dig a well", "a charity"]
+  },
+  "lettres": [
+    {
+      "id": "conjoint", "groupe": "general", "urgent": false,
+      "titre": "To the one who shared my life",
+      "resume": "Say your love, give thanks, and leave the other free to go on living.",
+      "sujet": "For {prenom}",
+      "note": "A love letter, written in calm.",
+      "texte": "{prenom},\n\nIf you are reading these lines, it is because I can no longer say them to you. I wanted to write them while all was well, so that you would know they owe nothing to fear.\n\nOf all our years, this is what I keep above all: {souvenir}. I went back to it often, in silence, on difficult days.\n\n?I have always admired {qualite}. I did not tell you often enough.\n\n?Thank you for {merci}.\n\nI ask your forgiveness for the times I hurt you, those I know of and those you hid from me.\n\nDo not make a duty of your sadness. Laugh when the wish to laugh returns. Love again, if life offers it. None of this will take away the place I had beside you.\n\nWith all my love,\n{signature}"
+    },
+    {
+      "id": "enfants", "groupe": "general", "urgent": false,
+      "titre": "To my child",
+      "resume": "Pass on what matters, without weighing on their choices.",
+      "sujet": "For {prenom}",
+      "note": "What I wanted you to know, whatever your age today.",
+      "texte": "{prenom},\n\nI do not know how old you will be when you read this letter. I tried to write it for every age at once.\n\nFirst, what matters most: I love you, and that never depended on your successes.\n\n?I often think of {souvenir}. That day, I knew how fortunate I was.\n\n?What I have always loved in you is {qualite}.\n\n?If I could leave you only one thing, it would be this: {valeur}.\n\n?And a piece of advice, which you are free not to follow: {conseil}.\n\nYou will make mistakes. I made many, and some of them touched you. Forgive me for them when you can.\n\nYou do not have to live the life I would have wanted. Live your own, and take care of those who remain.\n\nI am proud of you.\n\n{signature}"
+    },
+    {
+      "id": "parents", "groupe": "general", "urgent": false,
+      "titre": "To my mother, to my father",
+      "resume": "Thank those who raised us.",
+      "sujet": "For {prenom}",
+      "note": "Thank you, quite simply.",
+      "texte": "{prenom},\n\nIn the natural order of things you would never have read this letter. I am sorry for the pain it brings you.\n\nI want you to keep this: you did well. Whatever was solid in me, I owe to you.\n\n?I thank you above all for {merci}.\n\n?Of all my childhood memories, I choose this one: {souvenir}.\n\nIf harsh words were spoken between us, do not hold on to them. I have not.\n\nLean on those around you. Accept their help, as you taught me to accept yours.\n\nYour child,\n{signature}"
+    },
+    {
+      "id": "pardon", "groupe": "general", "urgent": false,
+      "titre": "Asking for forgiveness",
+      "resume": "Acknowledge a wrong, without excuses and without demanding anything in return.",
+      "sujet": "What I owe {prenom}",
+      "note": "This letter contains an apology. Nothing obliges you to answer it.",
+      "texte": "{prenom},\n\nI should have told you this face to face. I did not find the courage in time, and I regret it.\n\nThis is what I reproach myself with towards you: {regret}.\n\nI am not looking for an excuse. You were right to be hurt, and it was not for you to take the first step.\n\nI ask for your forgiveness. You do not have to grant it, nor to blame yourself if you cannot.\n\n?I also want you to know that I never forgot {souvenir}.\n\nI wish you peace.\n\n{signature}"
+    },
+    {
+      "id": "ami", "groupe": "general", "urgent": false,
+      "titre": "To a friend",
+      "resume": "Say thank you to someone who mattered.",
+      "sujet": "For {prenom}",
+      "note": "A thank-you that I owed you.",
+      "texte": "{prenom},\n\nWe rarely tell our friends what they have changed in our lives. I am making up for that.\n\n?Thank you for {merci}. You may not know how much it meant.\n\n?I think back to {souvenir}, and I still smile.\n\nIf you have the chance, check on my family from time to time. Tell them the stories only you know, even the less glorious ones.\n\nAnd the next time you hesitate to call someone you love, call.\n\nIn friendship,\n{signature}"
+    },
+    {
+      "id": "pratique", "groupe": "general", "urgent": true,
+      "titre": "What to know at home",
+      "resume": "Practical pointers that will help your family. Never write a password or a bank code here.",
+      "sujet": "Practical pointers for {prenom}",
+      "note": "A few practical pointers to help you.",
+      "texte": "{prenom},\n\nI would like to spare you the searching. Here is what may be useful.\n\nMy important papers are here: {papiers}.\n\nThe first person to call: {aide}.\n\n?The small everyday things: {habitudes}.\n\n?What I still owe: {dettes}.\n\nDo not do everything at once, and do not do everything without help. What is not urgent can wait.\n\nThank you for taking care of it.\n\n{signature}"
+    },
+    {
+      "id": "wasiya", "groupe": "musulman", "urgent": true,
+      "titre": "My recommendations to my family (wasiya)",
+      "resume": "Testimony of faith, advice to loved ones, the rights of others, funeral wishes and a request for forgiveness.",
+      "sujet": "My recommendations to my family",
+      "note": "My recommendations, and my request for forgiveness.",
+      "texte": "بسم الله الرحمن الرحيم\n\nTo my family, to those I love,\n\nI, {signature}, bear witness that there is no god but Allah, alone and without partner, and that Muhammad is His servant and His messenger. I bear witness that death is true, that the resurrection is true and that the meeting with Allah is true.\n\nI recommend to you first the fear of Allah, in what is seen of you and in what is not. Keep up the prayer. This is what Ibrahim and Ya‘qub enjoined upon their children: to remain faithful to their faith until the last day (Qur’an 2:132).\n\nStay united. Let neither money nor inheritance divide you. If you have grown apart, let the first who reads these lines take the first step.\n\n?What I owe, and ask you to settle before any sharing: {dettes}.\n\n?What was entrusted to me and must be returned: {depots}.\n\n?What is owed to me: {creances}.\n\n?What I still have to fulfil towards Allah, and about which I ask you to consult a person of knowledge: {adoration}.\n\nFor my funeral, I wish to be washed, shrouded and buried simply, according to the Sunna, without delay and without excessive expense. Weep if tears come, but without wailing or lamentation.\n\n?I wish to be buried here, if it is easy for you: {inhumation}.\n\n?I entrust this person with seeing to all of this: {charge}.\n\n?If you are able, give this charity in my name: {aumone}.\n\nOf each of you, and of anyone I have hurt by a word, a gesture or an oversight, I ask forgiveness. For my part, I forgive everyone, for the sake of Allah.\n\nDo not forget me in your supplications: one sincere prayer is worth more than a long eulogy.\n\nإنا لله وإنا إليه راجعون\nTo Allah we belong, and to Him we return (Qur’an 2:156).\n\n{signature}"
+    },
+    {
+      "id": "dettes", "groupe": "musulman", "urgent": true,
+      "titre": "My debts and the items to return (amana)",
+      "resume": "A clear list of what belongs to others. This is the part of the wasiya that scholars hold to be obligatory.",
+      "sujet": "My debts and the items to return",
+      "note": "The list of what I owe and what must be returned.",
+      "texte": "بسم الله الرحمن الرحيم\n\n{prenom}, as-salamu ‘alaykum,\n\nThe rights of others remain a burden on the one who departs. I ask you to help free me of them.\n\nThis is what I owe: {dettes}.\n\n?This is what was entrusted to me and must be returned to its owner: {depots}.\n\n?This is what is owed to me: {creances}.\n\n?The proofs and papers are here: {papiers}.\n\nIf someone claims a right I forgot to write down, receive them with respect and examine their claim with fairness.\n\nSettle these rights before sharing anything. If it feels heavy, ask for help.\n\nMay Allah reward you, lighten what you carry, and gather us in His mercy.\n\n{signature}"
+    },
+    {
+      "id": "musamaha", "groupe": "musulman", "urgent": false,
+      "titre": "Asking for forgiveness and forgiving (musamaha)",
+      "resume": "Release one another from past wrongs before the meeting with Allah.",
+      "sujet": "Request for forgiveness to {prenom}",
+      "note": "A request for forgiveness, for the love of Allah.",
+      "texte": "بسم الله الرحمن الرحيم\n\n{prenom}, as-salamu ‘alaykum wa rahmatullah,\n\nI do not want to meet Allah bearing a wrong towards you.\n\n?This is what I reproach myself with: {regret}.\n\nFor this, and for anything I may have said about you in your absence, for every hurtful word and every right I may have neglected, I ask your forgiveness.\n\nIf I owe you something, turn to my family without embarrassment: it is your right.\n\nFor my part, I forgive you everything, for the sake of Allah, expecting nothing in return.\n\n?I keep this beautiful memory of you: {souvenir}.\n\nMake a supplication for me. May Allah erase our faults, soften our hearts and gather us in His Paradise.\n\n{signature}"
+    },
+    {
+      "id": "enfantsMusulman", "groupe": "musulman", "urgent": false,
+      "titre": "To my children, a legacy of faith",
+      "resume": "Passing on faith and tenderness, in the spirit of Luqman’s advice to his son.",
+      "sujet": "To my children",
+      "note": "My advice and my supplications for you.",
+      "texte": "بسم الله الرحمن الرحيم\n\nMy children,\n\nYou are a trust that Allah placed in my care, and one of the most beautiful things in my life.\n\nAs Luqman advised his son (Qur’an 31:13-19), I leave you these few words. Associate nothing with Allah. Keep up the prayer. Be patient in hardship. Walk the earth with modesty, and speak to people gently.\n\n?I tried to live by this: {valeur}. I did not always succeed.\n\n?I also leave you this advice: {conseil}.\n\n?I treasure this memory of you: {souvenir}.\n\nTake care of one another, and of the parent who remains. Never leave one of your brothers or sisters alone in difficulty.\n\nForgive me my anger and my shortcomings. I hold nothing against you.\n\nAmong what follows a person after death is the righteous child who prays for them. Be that for me.\n\nربنا اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب\nLord, forgive me, my parents and the believers on the day the reckoning takes place (Qur’an 14:41).\n\n{signature}"
+    }
+  ]
+}

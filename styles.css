@@ -272,3 +272,26 @@ h2:focus { outline:none; }
 [dir="rtl"] .barre nav a.externe::after { content:" ↖"; }
 :lang(ar) .langues button:not([lang="ar"]) { font-family:"Instrument Sans",system-ui,sans-serif; }
 :lang(ar) .banc-tete #banc-date, :lang(ar) .journal .q { font-family:"Tajawal","Noto Sans Arabic",system-ui,sans-serif; letter-spacing:0; }
+
+/* ————— lettres types ————— */
+.modele { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:1rem; align-items:start; margin-bottom:1.4rem; }
+@media (max-width:760px) { .modele { grid-template-columns:minmax(0,1fr); } }
+.apercu { font-size:1.02rem; line-height:1.75; overflow-wrap:anywhere; }
+.apercu p { white-space:pre-wrap; margin:0 0 1rem; }
+.apercu mark { background:var(--warn-doux); color:var(--warn); border-radius:2px; padding:0 .2rem; }
+.apercu .omis { border-inline-start:2px dashed var(--line-strong); padding-inline-start:.8rem; margin-bottom:1rem; color:var(--muted); }
+.apercu .omis p { margin:0; }
+/* Chaque ligne suit sa propre langue : un verset arabe, puis sa traduction. */
+.apercu p, .lecture .corps, textarea { unicode-bidi:plaintext; text-align:start; }
+
+/* À l'impression d'une lettre type : la lettre seule, rien d'autre. */
+@media print {
+  body { background:#fff; padding:0; }
+  .evitement, .barre, .banc, .pied, .notif { display:none !important; }
+  #vue:has(.apercu) > :not(.modele), .modele > .carte, .modele .actions, .modele .carte-titre, .apercu .omis { display:none; }
+  #vue:has(.apercu), .modele { display:block; max-width:none; margin:0; padding:0; }
+  .modele .carte { border:none; margin:0; padding:0; }
+  .apercu { font-size:12pt; }
+  .apercu p { orphans:3; widows:3; }
+  .apercu mark { background:none; color:inherit; }
+}

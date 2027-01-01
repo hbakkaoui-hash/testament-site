@@ -33,7 +33,8 @@
     "donnees": "Mes données",
     "journal": "Journal",
     "simulateur": "Simulateur du protocole",
-    "etatCompte": "État du compte : {etat}"
+    "etatCompte": "État du compte : {etat}",
+    "modeles": "Lettres types"
   },
   "etats": {
     "NOUVEAU": "compte non armé",
@@ -93,7 +94,8 @@
       "public": "Programmer une lettre publique, y compris de votre vivant, toujours relue par un humain.",
       "donnees": "Ce que le service garde, ce qu’il détruit, et quand. Exporter ou supprimer.",
       "journal": "Chaque décision, horodatée et chaînée : la mémoire vérifiable du protocole.",
-      "simulateur": "La machine à états seule, ses échéances et son journal, sur un compte d’exemple."
+      "simulateur": "La machine à états seule, ses échéances et son journal, sur un compte d’exemple.",
+      "modeles": "Dix lettres à trous, dont quatre de tradition musulmane, pour ne pas partir d’une page blanche."
     },
     "guideTitre": "Guide du site",
     "guideIntro": "Six étapes pour comprendre le service en quelques minutes.",
@@ -702,6 +704,38 @@
     "m2Titre": "À Sami",
     "m2Texte": "Sami, il y a une chose que tu dois savoir sur notre famille.",
     "m2Note": "Ce message contient une révélation familiale."
+  },
+  "modeles": {
+    "titre": "Lettres types",
+    "sous": "Des textes prêts à personnaliser, pour vous inspirer ou pour remplir simplement les espaces vides. Rien n’est envoyé : tout reste dans votre navigateur.",
+    "ouvrir": "S’inspirer d’une lettre type",
+    "general": "Pour tous",
+    "musulman": "De tradition musulmane",
+    "choisir": "Utiliser cette lettre",
+    "retour": "Toutes les lettres types",
+    "remplir": "Remplissez les espaces",
+    "aide": "Les champs facultatifs laissés vides disparaissent de la lettre. Vous pourrez tout réécrire ensuite.",
+    "facultatif": "facultatif",
+    "exemple": "Exemple : {texte}",
+    "apercu": "Aperçu de votre lettre",
+    "omis": "Ce passage facultatif n’apparaîtra pas :",
+    "creer": "En faire mon message",
+    "copier": "Copier le texte",
+    "imprimer": "Imprimer",
+    "urgentTitre": "À imprimer et à remettre dès maintenant à une personne de confiance.",
+    "urgent": "Ce service délivre ses messages au plus tôt plusieurs mois après une disparition. Des volontés d’obsèques, des dettes ou des repères pratiques arriveraient trop tard s’ils n’étaient confiés qu’à lui.",
+    "droitTitre": "Une lettre, pas un testament.",
+    "droit": "Ces textes ne répartissent aucun bien (BR-J-02). En France, un testament rédigé seul doit être entièrement écrit à la main, daté et signé : un texte tapé ou imprimé n’en est pas un.",
+    "religion": "Ces lettres suivent l’esprit de la wasiya : attester sa foi, conseiller les siens, rendre les droits d’autrui, demander pardon. Aucune formule n’est imposée. Pour un legs, limité au tiers et hors héritiers, ou pour un cas particulier, consultez une personne de science et un notaire.",
+    "sources": "Pour aller plus loin",
+    "sourceDroit": "Faire un testament (service-public.gouv.fr)",
+    "sourceWasiya": "La formule du testament en islam (islamqa.info)",
+    "echec": "Les lettres types n’ont pas pu être chargées. Vérifiez votre connexion, puis réessayez.",
+    "chargement": "Chargement…",
+    "cree": "Lettre ajoutée à vos messages. Relisez-la, ajoutez un destinataire, puis scellez-la.",
+    "copie": "Texte copié.",
+    "copieEchec": "La copie a été refusée par le navigateur. Sélectionnez le texte de l’aperçu.",
+    "blancs": "Il reste des espaces à compléter : {liste}. Sceller quand même ?"
   },
   "moteur": {}
 }
